@@ -217,7 +217,7 @@
     },
     "account": {
         "unknown_address": "an unknown address",
-        "never_used": "never used since",
+        "never_used": "never used",
         "last_seen": "last seen {date} from {ip}",
         "never_expires": "Never expires",
         "expires": "Expires {date}",
