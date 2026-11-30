@@ -47,7 +47,7 @@ describe('Asset Proxy', () => {
 
             // Matches the mtime-size fingerprint, without the quotes and a -gzip/-br suffix from Apache's compression
             const fingerprint = res.headers['etag'].match(/^"([0-9a-f]+-[0-9a-f]+)/)[1];
-            [`W/"${fingerprint}"`, `"${fingerprint}-gzip"`].forEach((variant) => {
+            [`W/"${fingerprint}"`, `"${fingerprint}-gzip"`, '*'].forEach((variant) => {
                 cy.request({
                     url: '/_zubzet/asset-proxy/Z.js',
                     headers: { 'If-None-Match': variant },
