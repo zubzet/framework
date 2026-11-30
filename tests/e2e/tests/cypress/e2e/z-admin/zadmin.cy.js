@@ -334,6 +334,16 @@ describe('Z-Admin Panel', () => {
 
             cy.visit('/z/roles');
             cy.query(`role-${roleId}`).should('not.exist');
+
+            // The deactivated role can no longer be saved
+            cy.request({
+                method: 'POST',
+                url: `/z/roles/${roleId}`,
+                form: true,
+                body: { isFormData: 1, name: 'zadmin_RoleDeleteTarget', is_org_assignable: '0' },
+            }).then((res) => {
+                expect(JSON.parse(res.body)).to.include({ result: 'error', message: 'Role not found' });
+            });
         });
 
         it('denies delete to users without admin.roles.delete', () => {
