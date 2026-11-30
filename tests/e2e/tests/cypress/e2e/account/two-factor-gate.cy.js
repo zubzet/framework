@@ -373,6 +373,8 @@ describe('Two factor gate', () => {
             cy.wait('@submit');
 
             cy.get('#z-two-factor-modal').should('be.visible');
+            // Renewing asks for no password, so the hint must not claim one was accepted
+            cy.get('#z-two-factor-modal').should('contain', 'Enter the code from your authenticator.').and('not.contain', 'password');
             cy.query('result').should('be.empty');
 
             typeCode(854);

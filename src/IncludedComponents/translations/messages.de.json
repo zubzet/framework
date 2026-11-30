@@ -281,7 +281,7 @@
             "confirm": "Bestätigen",
             "modal": {
                 "title": "Zwei-Faktor",
-                "hint": "Ihr Passwort wurde akzeptiert. Geben Sie den Code aus Ihrer Authenticator-App ein.",
+                "hint": "Geben Sie den Code aus Ihrer Authenticator-App ein.",
                 "cancel": "Abbrechen",
                 "sign_in": "Anmelden"
             }

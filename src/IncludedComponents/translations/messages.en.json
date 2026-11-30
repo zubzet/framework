@@ -281,7 +281,7 @@
             "confirm": "Confirm",
             "modal": {
                 "title": "Two factor",
-                "hint": "Your password was accepted. Enter the code from your authenticator.",
+                "hint": "Enter the code from your authenticator.",
                 "cancel": "Cancel",
                 "sign_in": "Sign in"
             }
