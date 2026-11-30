@@ -285,7 +285,7 @@
                 return $res->error("Too many login tries. Try again later.");
             }
 
-            if(!$user->verifyTwoFactorCode($code)) {
+            if(!$user->verifyTwoFactorCode(trim($code))) {
                 model("z_login")->newLoginTry($user->id());
                 return $res->error("Invalid code");
             }
