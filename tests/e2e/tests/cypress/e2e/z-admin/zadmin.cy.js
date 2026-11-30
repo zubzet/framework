@@ -385,6 +385,17 @@ describe('Z-Admin Panel', () => {
                 expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'is_org_assignable', type: 'required' });
             });
         });
+
+        it('rejects a name another role already has', () => {
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: 'Admin', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'name', type: 'unique' });
+            });
+        });
     });
 
     // ZController::action_login_as - the reason an admin may state for the sudo

@@ -278,7 +278,7 @@
 
             if($req->hasFormData()) {
                 $formResult = $req->validateForm([
-                    (new FormField("name"))->required()->length(3, 100),
+                    (new FormField("name"))->required()->length(3, 100)->unique("z_role", "name", "id", $roleId),
                     (new FormField("is_org_assignable"))->required()->in(["0", "1"]),
                 ]);
                 $subformResult = $req->validateCED("permissions", [
