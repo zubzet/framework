@@ -201,7 +201,8 @@
             if(empty($userId) && $userId !== '0') return;
 
             // The admin may state a reason; the column takes 255 characters
-            $reason = trim((string) $req->getGet("reason", ""));
+            $reason = $req->getGet("reason", "");
+            $reason = is_string($reason) ? trim($reason) : "";
             if(empty($reason)) $reason = "z-admin impersonation";
 
             $res->loginAs($userId, $req->getRequestingUser()->execUserId, reason: mb_substr($reason, 0, 255));

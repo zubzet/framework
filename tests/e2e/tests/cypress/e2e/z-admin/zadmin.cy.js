@@ -427,6 +427,16 @@ describe('Z-Admin Panel', () => {
             });
         });
 
+        it('falls back when the reason is sent as an array', () => {
+            cy.loginAs("admin");
+            sudo('?reason[]=a');
+
+            cy.request('/session/currentSession').then((res) => {
+                const out = JSON.parse(res.body);
+                expect(out.reason).to.eq('z-admin impersonation');
+            });
+        });
+
         it('cuts an overlong reason to what the column takes', () => {
             cy.loginAs("admin");
             sudo('?reason=' + encodeURIComponent('R'.repeat(400)));
