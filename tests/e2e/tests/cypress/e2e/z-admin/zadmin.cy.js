@@ -396,6 +396,29 @@ describe('Z-Admin Panel', () => {
             });
         });
 
+        it('trims the name and rejects one of only spaces', () => {
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: '   ', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'name', type: 'required' });
+            });
+
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: '  zadmin_OrgAssignable  ', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).result).to.eq('success');
+            });
+
+            cy.visit('/z/roles/248');
+            cy.form('name').should('have.value', 'zadmin_OrgAssignable');
+        });
+
         it('rejects a name another role already has', () => {
             cy.request({
                 method: 'POST',
