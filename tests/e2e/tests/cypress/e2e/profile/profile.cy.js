@@ -286,6 +286,19 @@ describe('Profile', () => {
                 .should('have.length', 255);
         });
 
+        it('rejects a name sent as an array and keeps the old one', () => {
+            login('0904a');
+
+            post('rename-token', `uuid=${uuid(909)}&type=session&name[]=x`).then((out) => {
+                expect(out).to.include({ result: 'error', message: 'Invalid input' });
+            });
+
+            cy.visit('/z/profile');
+            sessionRow(909).find('.z-rename-token')
+                .invoke('attr', 'data-name')
+                .should('not.be.empty');
+        });
+
         it('revokes another session', () => {
             login('0904a');
             cy.visit('/z/profile');

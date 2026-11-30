@@ -102,7 +102,8 @@
 
             // The name is client input and the column takes 255 characters
             $name = $req->getPost("name", "");
-            $name = is_string($name) ? mb_substr(trim($name), 0, 255) : "";
+            if(!is_string($name)) return $res->error("Invalid input");
+            $name = mb_substr(trim($name), 0, 255);
 
             $token->setName(empty($name) ? null : $name);
 
