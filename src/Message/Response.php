@@ -184,6 +184,7 @@
          */
         public function json(mixed $data, int $encodingOptions = 0): void {
             header('Content-Type: application/json');
+            header("X-Content-Type-Options: nosniff");
             echo json_encode($data, $encodingOptions | JSON_THROW_ON_ERROR);
         }
 

@@ -17,6 +17,7 @@ describe('Response', () => {
             cy.request('/Response/json_happy').then((res) => {
                 expect(res.status).to.eq(200);
                 expect(res.headers['content-type']).to.eq('application/json');
+                expect(res.headers['x-content-type-options']).to.eq('nosniff');
                 expect(res.body).to.deep.eq({ ok: true });
             });
         });
