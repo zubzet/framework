@@ -24,6 +24,16 @@ describe('Form Number Validation', () => {
         cy.get('#form').contains("Saved!");
     });
 
+    it('Correct Input Zero', () => {
+        cy.visit("/Form/validationNumber");
+
+        cy.get('[name="field_number_required"]').click().type("0");
+        cy.get('[name="field_number_range"]').click().type("15");
+        cy.get('[name="field_number_unique"]').click().type("20");
+        cy.get('button').click();
+        cy.get('#form').contains("Saved!");
+    });
+
     it('Input Failure Required', () => {
         cy.visit("/Form/validationNumber");
         cy.get('[name="field_number"]').click().type("5");
