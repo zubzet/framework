@@ -25,14 +25,14 @@
 					<div class="input-group-prepend">
 						<span class="input-group-text"><i class="fa fa-key"></i></span>
 					</div>
-					<input name="password" id="input-password" class="form-control" type="password" placeholder="Password" minlength="4" required>
+					<input name="password" id="input-password" class="form-control" type="password" placeholder="Password" minlength="3" required>
                 </div>
                 
                 <div class="input-group mb-2">
 					<div class="input-group-prepend">
 						<span class="input-group-text"><i class="fa fa-key"></i></span>
 					</div>
-					<input id="input-password-repeat" class="form-control" type="password" placeholder="Confirm Password" minlength="4" required>
+					<input id="input-password-repeat" class="form-control" type="password" placeholder="Confirm Password" minlength="3" required>
 				</div>
                 <div id="no-match-message" style="display: none">Passwords don't match!</div>
 

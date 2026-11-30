@@ -201,7 +201,8 @@
             if(empty($userId) && $userId !== '0') return;
 
             // The admin may state a reason; the column takes 255 characters
-            $reason = trim((string) $req->getGet("reason", ""));
+            $reason = $req->getGet("reason", "");
+            $reason = is_string($reason) ? trim($reason) : "";
             if(empty($reason)) $reason = "z-admin impersonation";
 
             $res->loginAs($userId, $req->getRequestingUser()->execUserId, reason: mb_substr($reason, 0, 255));
@@ -265,7 +266,7 @@
             }
 
             $req->checkPermission("admin.roles.edit");
-            $role = $req->getModel("z_general")->getTableWhere("z_role", "*", "id = ? AND is_group = 0", "i", [$roleId])[0] ?? null;
+            $role = $req->getModel("z_general")->getTableWhere("z_role", "*", "id = ? AND is_group = 0 AND active = 1", "i", [$roleId])[0] ?? null;
 
             if(!$role) return $res->error("Role not found");
 
@@ -276,10 +277,13 @@
             }
 
             if($req->hasFormData()) {
+                $name = $req->getPost("name");
+                if(is_string($name)) $name = trim($name);
+
                 $formResult = $req->validateForm([
-                    (new FormField("name"))->required()->length(3, 100),
+                    (new FormField("name"))->required()->length(3, 100)->unique("z_role", "name", "id", $roleId),
                     (new FormField("is_org_assignable"))->required()->in(["0", "1"]),
-                ]);
+                ], ["name" => $name, "is_org_assignable" => $req->getPost("is_org_assignable")]);
                 $subformResult = $req->validateCED("permissions", [
                     (new FormField("name"))->required()->length(3, 255),
                 ]);

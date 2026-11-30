@@ -334,6 +334,16 @@ describe('Z-Admin Panel', () => {
 
             cy.visit('/z/roles');
             cy.query(`role-${roleId}`).should('not.exist');
+
+            // The deactivated role can no longer be saved
+            cy.request({
+                method: 'POST',
+                url: `/z/roles/${roleId}`,
+                form: true,
+                body: { isFormData: 1, name: 'zadmin_RoleDeleteTarget', is_org_assignable: '0' },
+            }).then((res) => {
+                expect(JSON.parse(res.body)).to.include({ result: 'error', message: 'Role not found' });
+            });
         });
 
         it('denies delete to users without admin.roles.delete', () => {
@@ -385,6 +395,40 @@ describe('Z-Admin Panel', () => {
                 expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'is_org_assignable', type: 'required' });
             });
         });
+
+        it('trims the name and rejects one of only spaces', () => {
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: '   ', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'name', type: 'required' });
+            });
+
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: '  zadmin_OrgAssignable  ', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).result).to.eq('success');
+            });
+
+            cy.visit('/z/roles/248');
+            cy.form('name').should('have.value', 'zadmin_OrgAssignable');
+        });
+
+        it('rejects a name another role already has', () => {
+            cy.request({
+                method: 'POST',
+                url: '/z/roles/248',
+                form: true,
+                body: { isFormData: 1, name: 'Admin', is_org_assignable: '1' },
+            }).then((res) => {
+                expect(JSON.parse(res.body).formErrors).to.deep.include({ name: 'name', type: 'unique' });
+            });
+        });
     });
 
     // ZController::action_login_as - the reason an admin may state for the sudo
@@ -420,6 +464,16 @@ describe('Z-Admin Panel', () => {
         it('falls back when the reason is only whitespace', () => {
             cy.loginAs("admin");
             sudo('?reason=' + encodeURIComponent('   '));
+
+            cy.request('/session/currentSession').then((res) => {
+                const out = JSON.parse(res.body);
+                expect(out.reason).to.eq('z-admin impersonation');
+            });
+        });
+
+        it('falls back when the reason is sent as an array', () => {
+            cy.loginAs("admin");
+            sudo('?reason[]=a');
 
             cy.request('/session/currentSession').then((res) => {
                 const out = JSON.parse(res.body);

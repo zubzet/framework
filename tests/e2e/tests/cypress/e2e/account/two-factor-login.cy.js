@@ -108,6 +108,18 @@ describe('Two factor login', () => {
             cy.getCookie('z_login_token').should('not.be.null');
         });
 
+        it('accepts a code with surrounding spaces', () => {
+            login(WITH_TWO_FACTOR).then((out) => {
+                code(852).then((value) => {
+                    redeem({ challenge: out.challenge, code: ` ${value} ` }).then((redeemed) => {
+                        expect(redeemed.result).to.eq('success');
+                    });
+                });
+            });
+
+            cy.getCookie('z_login_token').should('not.be.null');
+        });
+
         it('stamps the fresh check on the new session', () => {
             login(WITH_TWO_FACTOR).then((out) => {
                 code(852).then((value) => {

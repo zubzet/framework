@@ -223,7 +223,8 @@ describe('Profile', () => {
                 .should('contain', 'Laptop at home')
                 .and('contain', 'Firefox on Linux')
                 .and('contain', 'Started 04.03.2025 08:30 from 203.0.113.11')
-                .and('contain', 'never used since')
+                .and('contain', 'never used')
+                .and('not.contain', 'never used since')
                 .and('contain', 'Expires 02.01.2099 10:15')
                 .and('contain', 'Reason: z-admin impersonation');
 
@@ -286,6 +287,19 @@ describe('Profile', () => {
                 .should('have.length', 255);
         });
 
+        it('rejects a name sent as an array and keeps the old one', () => {
+            login('0904a');
+
+            post('rename-token', `uuid=${uuid(909)}&type=session&name[]=x`).then((out) => {
+                expect(out).to.include({ result: 'error', message: 'Invalid input' });
+            });
+
+            cy.visit('/z/profile');
+            sessionRow(909).find('.z-rename-token')
+                .invoke('attr', 'data-name')
+                .should('not.be.empty');
+        });
+
         it('revokes another session', () => {
             login('0904a');
             cy.visit('/z/profile');
@@ -336,7 +350,7 @@ describe('Profile', () => {
             apiKeyRow(913)
                 .should('contain', 'Reporting job')
                 .and('contain', 'Created 06.02.2025 10:00 from 203.0.113.14')
-                .and('contain', 'never used since')
+                .and('contain', 'never used')
                 .and('contain', 'Expires 07.06.2099 10:00');
         });
 
@@ -366,7 +380,7 @@ describe('Profile', () => {
 
             apiKeyList().contains('li', 'Deployment pipeline')
                 .should('contain', `Expires ${dayOffset(7)}`)
-                .and('contain', 'never used since');
+                .and('contain', 'never used');
         });
 
         it('copies the shown token to the clipboard', () => {

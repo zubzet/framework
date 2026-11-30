@@ -54,7 +54,7 @@
                                 $errors[] = ["name" => $name, "type" => "length", "info" => [$rule["min"], $rule["max"]]];
                             }
                         } else if ($type == "filter") {
-                            if (!filter_var($value, $rule["filter"])) {
+                            if (filter_var($value, $rule["filter"]) === false) {
                                 $errors[] = ["name" => $name, "type" => "filter"];
                             }
                         } else if ($type == "unique") {

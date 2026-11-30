@@ -66,8 +66,8 @@
                 $fingerprint = sprintf("%x-%x", filemtime($file), filesize($file));
                 header("ETag: \"$fingerprint\"");
 
-                // Matches our entity tag, also weak (W/) or with the -gzip/-br suffix Apache's compression appends
-                if(preg_match("#\"$fingerprint(-gzip|-br)?\"#", request()->input->SERVER["HTTP_IF_NONE_MATCH"] ?? "")) {
+                // Matches "*" alone, or our entity tag, also weak (W/) or with the -gzip/-br suffix Apache's compression appends
+                if(preg_match("#^\*$|\"$fingerprint(-gzip|-br)?\"#", request()->input->SERVER["HTTP_IF_NONE_MATCH"] ?? "")) {
                     http_response_code(304);
                     return;
                 }
