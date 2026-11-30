@@ -4,6 +4,7 @@
 
     use ZubZet\Tooling\AutomatedChanges\V1_3_0\CodeAfterRender;
     use ZubZet\Tooling\AutomatedChanges\V1_3_0\EndOfRequestCatch;
+    use ZubZet\Tooling\AutomatedChanges\V1_3_0\ReturnInView;
     use ZubZet\Tooling\Modifiers\ComposerModifier;
     use ZubZet\Tooling\Modifiers\FileContent;
     use ZubZet\Tooling\Modifiers\Folder;
@@ -44,6 +45,18 @@
             $views = new ViewMigration($this, "blade-view-migration");
             $views->from(["./app/Views"]);
             $views->migrate();
+
+            // A return the conversion kept from a head or body closure now ends the whole view, the layout is lost
+            $viewReturn = new MatchingModifier($this, "view-return");
+            $viewReturn->from(["./app/Views"]);
+            $viewReturn->matchFileByFile(
+                [ReturnInView::class, "lines"],
+                [
+                    "A return in a view ends the whole view since 1.3.0, the layout around it is no longer rendered.",
+                    "In the old head or body closure it only ended that closure. Put the rest in an else branch instead.",
+                ]
+            );
+            $viewReturn->warn();
 
             // The framework ends a request by throwing EndOfRequest (an \Error) instead of calling exit
             // A controller is where a request ends, so every catch of Throwable or Error in one is affected,
