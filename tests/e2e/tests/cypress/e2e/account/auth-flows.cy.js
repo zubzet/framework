@@ -179,6 +179,8 @@ describe('Auth flows', () => {
                 cy.request(`/login/reset/${code}/`).then((res) => {
                     expect(res.status).to.eq(200);
                     expect(res.body).to.include('Password reset');
+                    // The form asks for the same minimum as Password::MIN_LENGTH_BYTES
+                    expect(res.body).to.include('minlength="3"').and.not.include('minlength="4"');
                 });
 
                 // Step 4: POST the new password.
