@@ -59,3 +59,16 @@ describe('Login', () => {
         });
     });
 });
+
+describe('Login while already logged in', () => {
+    before(() => {
+        cy.dbSeed();
+    });
+
+    it('sends a logged in user from the login page to the start page', () => {
+        cy.loginAs('customer');
+        cy.visit("/login");
+
+        cy.location('pathname').should('eq', '/');
+    });
+});

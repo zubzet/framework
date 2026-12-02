@@ -26,6 +26,11 @@
         public function action_index($req, $res) {
             // No credentials submitted yet: render the login form.
             if($req->getPost("name", false) === false) {
+                // Already logged in: there is nothing to do on the login page.
+                if(user()->isLoggedIn) {
+                    return $res->rerouteUrl("");
+                }
+
                 return $res->render("login.php", [
                     "title" => "Login ",
                     "noLayout" => $req->getGet("noLayout", false),
