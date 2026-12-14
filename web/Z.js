@@ -940,9 +940,11 @@ class ZForm {
     this.hidehints = options.hidehints;
 
     this.dom = document.createElement("div");
+    this.dom.setAttribute("data-test", "form");
 
     this.alert = document.createElement("div");
     this.alert.classList.add("alert", "d-none", "sticky-top");
+    this.alert.setAttribute("data-test", "notification");
     this.alert.style.top = "60px";
     this.lastAlertClass = "a";
     this.dom.appendChild(this.alert);
@@ -958,6 +960,7 @@ class ZForm {
       }
       if(this.sendOnSubmitClick) this.send(this.customEndpoint);
     });
+    this.buttonSubmit.setAttribute("data-test", "submit-btn");
 
     this.currentRowLength = 12;
     this.currentRow = null;
@@ -1468,6 +1471,7 @@ class ZFormField {
 
     this.dom = document.createElement("div");
     this.dom.classList.add("col", "col-12");
+    this.dom.setAttribute("data-test", "formfield-" + this.name);
 
     this.label = document.createElement("label");
     this.label.innerHTML = this.text;
@@ -1705,6 +1709,7 @@ class ZFormField {
 
     this.errorLabel = document.createElement("span");
     this.errorLabel.classList.add("form-text", "text-danger");
+    this.errorLabel.setAttribute("data-test", "formfield-error");
     this.dom.appendChild(this.errorLabel);
 
     if (options.food) {

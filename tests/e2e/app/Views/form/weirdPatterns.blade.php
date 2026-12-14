@@ -66,7 +66,6 @@
         });
 
         // --- Pattern 5: jQuery submit-button manipulation ---
-        $(form.buttonSubmit).attr("data-test", "submit-btn");
 
         // --- Pattern 6: bulk write via form.fields[...].input.value ---
         window.bulkWrite = function() {
