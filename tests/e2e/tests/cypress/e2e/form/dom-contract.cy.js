@@ -52,6 +52,27 @@ describe('Z.js DOM contract', () => {
         });
     });
 
+    describe('form feedback controls', () => {
+        it('marks the submit button and notification for Cypress selectors', () => {
+            cy.get('[data-test="submit-btn"]')
+                .should('have.prop', 'tagName', 'BUTTON')
+                .and('contain.text', 'Submit');
+            cy.get('[data-test="notification"]')
+                .should('have.class', 'alert')
+                .and('have.class', 'd-none');
+        });
+
+        it('marks each field wrapper and its validation message', () => {
+            cy.window().then((win) => {
+                Object.values(win.form.fields).forEach((field) => {
+                    expect(field.dom.getAttribute('data-test')).to.eq(`formfield-${field.name}`);
+                    expect(field.errorLabel.getAttribute('data-test')).to.eq('formfield-error');
+                    expect(field.dom.contains(field.errorLabel)).to.eq(true);
+                });
+            });
+        });
+    });
+
     describe("closest('.form-group') wrapper contract", () => {
         it('every field input has a .form-group ancestor (the reach-around target)', () => {
             cy.window().then((win) => {

@@ -68,7 +68,6 @@
             width: 6,
         });
 
-        $(form.buttonSubmit).attr("data-test", "submit-btn");
 
         // CED form (separate, so the main form keeps doReload=false).
         var cedForm = Z.Forms.create({ dom: "ced-form" });

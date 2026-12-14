@@ -10,6 +10,5 @@
         form.createField({ name: "subscribed", type: "checkbox", text: "Subscribe", default: true });
         form.createField({ name: "terms", type: "checkbox", text: "Accept the terms" });
 
-        $(form.buttonSubmit).attr("data-test", "submit-btn");
     </script>
 @endsection
