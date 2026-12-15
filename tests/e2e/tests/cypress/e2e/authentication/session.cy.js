@@ -503,6 +503,32 @@ describe('Authentication - Session', () => {
         });
     });
 
+    it('should remove a rejected session cookie and keep a valid one', () => {
+        // No session has this token, so the request is anonymous and its cookie removed
+        cy.session('auth_unknown_cookie', () => {
+            cy.setCookie('z_login_token', '0999a00000000000000000000000000000000000');
+        });
+        requestJson('/session/whoami').then((output) => {
+            expect(output.isLoggedIn).to.be.false;
+        });
+        cy.getCookie('z_login_token').should('be.null');
+
+        // Session 411, user 409: a valid login keeps its cookie
+        cy.session('auth_valid_cookie_kept_409', () => {
+            cy.setCookie('z_login_token', '0409a00000000000000000000000000000000000');
+        });
+        requestJson('/session/whoami').then((output) => {
+            expect(output.isLoggedIn).to.be.true;
+        });
+        cy.getCookie('z_login_token').should('have.property', 'value', '0409a00000000000000000000000000000000000');
+
+        // A rejected bearer token says nothing about the cookie, which stays
+        cy.request({ url: '/session/whoami', headers: { Authorization: 'Bearer zub-invalid' } }).then((res) => {
+            expect(JSON.parse(res.body).isLoggedIn).to.be.false;
+        });
+        cy.getCookie('z_login_token').should('have.property', 'value', '0409a00000000000000000000000000000000000');
+    });
+
     it('should reject a request whose session was explicitly invalidated', () => {
         // Establish the cookie for session 412, then invalidate it server-side.
         // All subsequent requests in this test carry the same (now dead) cookie.

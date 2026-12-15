@@ -65,14 +65,16 @@
 
         /**
          * Checks if the user is registered. Checks by the bearer token of the Authorization header, else by the z_login_token cookie.
-         * Sets $isLoggedIn, $userId, $execUserId, $orgId, $fields, $uuid and the session token (nothing is returned). An expired session is invalidated in the database, a valid one gets its last use recorded.
+         * Sets $isLoggedIn, $userId, $execUserId, $orgId, $fields, $uuid and the session token (nothing is returned). An expired session is invalidated in the database, a valid one gets its last use recorded. A rejected z_login_token cookie is removed.
          */
         public function identify() {
             // A bearer header wins over the cookie, even when its token turns out invalid
-            $token = request()->bearerToken() ?? request()->getCookie("z_login_token");
+            $bearerToken = request()->bearerToken();
+            $token = $bearerToken ?? request()->getCookie("z_login_token");
             if(empty($token)) {
                 return $this->anonymousRequest();
             }
+            $fromCookie = is_null($bearerToken);
 
             $session = Session::byToken($token);
             if(is_null($session) ||
@@ -80,7 +82,7 @@
                 is_null($session->userId()) ||
                 is_null($session->userIdExec()))
             {
-                return $this->anonymousRequest();
+                return $this->rejectedRequest($fromCookie);
             }
             // The session is valid, so this request is what `last_used` describes
             model("z_login")->recordSessionUse($session);
@@ -101,6 +103,8 @@
                     $this->isLoggedIn = true;
                     $this->fields = $user;
                     $this->uuid = $user["uuid"];
+                } else {
+                    $this->rejectedRequest($fromCookie);
                 }
             }
         }
@@ -108,6 +112,15 @@
         private function anonymousRequest() {
             $this->isLoggedIn = false;
             return;
+        }
+
+        // A rejected cookie is removed, else the browser keeps presenting a login that is gone
+        private function rejectedRequest(bool $fromCookie) {
+            if($fromCookie) {
+                response()->unsetCookie("z_login_token", domainScope: response()->getCookieDomainScope());
+            }
+
+            return $this->anonymousRequest();
         }
 
         /**
