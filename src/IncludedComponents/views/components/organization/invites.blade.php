@@ -1,5 +1,6 @@
 @php
     use ZubZet\Framework\Authentication\Organization;
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
 @endphp
 
 @auth
@@ -8,7 +9,7 @@
         $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
     @endphp
 
-    @if(user()->checkPermission("z.organization.invite") && !is_null($organization))
+    @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE) && !is_null($organization))
         <ul {{ $attributes->class("list-group z-organization-invites") }}>
             @forelse(model("z_organization")->getInvitesByOrganization($organization) as $invite)
                 <li class="list-group-item" data-test="organization-invite-{{ $invite['id'] }}">

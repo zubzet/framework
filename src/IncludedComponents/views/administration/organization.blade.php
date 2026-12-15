@@ -1,3 +1,7 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 @extends($layout)
 
 @section("content")
@@ -13,12 +17,12 @@
                 </h2>
             </div>
             <div class="mt-2">
-                @if(user()->checkPermission("z.organization.rename"))
+                @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_RENAME))
                     <button class="btn btn-outline-secondary" data-toggle="modal" data-target="#z-organization-rename-modal" data-test="btn-open-organization-rename">
                         <i class="fa fa-fw fa-pen"></i> {{ __("admin.organization.rename") }}
                     </button>
                 @endif
-                @if(user()->checkPermission("z.organization.invite"))
+                @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE))
                     <button class="btn btn-primary" data-toggle="modal" data-target="#z-organization-invite-modal" data-test="btn-open-organization-invite">
                         <i class="fa fa-fw fa-user-plus text-white"></i> {{ __("admin.organization.invite") }}
                     </button>
@@ -27,7 +31,7 @@
         </div>
 
         <div class="row">
-            @if(user()->checkPermission("z.organization.roles"))
+            @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_ROLES))
                 <div class="col-lg mb-3">
                     <div class="card shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
@@ -47,7 +51,7 @@
                 </div>
             @endif
 
-            @if(user()->checkPermission("z.organization.invite"))
+            @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE))
                 <div class="col-lg-5 mb-3">
                     <div class="card shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
@@ -63,7 +67,7 @@
             @endif
         </div>
 
-        @if(user()->checkPermission("z.organization.rename"))
+        @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_RENAME))
             <div class="modal fade" id="z-organization-rename-modal" data-test="organization-rename-modal" tabindex="-1" aria-labelledby="z-organization-rename-title" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
@@ -84,7 +88,7 @@
             </div>
         @endif
 
-        @if(user()->checkPermission("z.organization.invite"))
+        @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE))
             <div class="modal fade" id="z-organization-invite-modal" data-test="organization-invite-modal" tabindex="-1" aria-labelledby="z-organization-invite-title" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">

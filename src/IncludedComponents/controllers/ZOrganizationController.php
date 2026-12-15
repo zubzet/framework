@@ -2,13 +2,14 @@
 
     use ZubZet\Framework\Translation\Translation;
     use ZubZet\Framework\Authentication\Organization;
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
     use ZubZet\Framework\Authentication\Permission\User;
     use ZubZet\Framework\Authentication\PasswordHash\Password;
 
     class ZOrganizationController {
 
         public function rename(Request $req, Response $res) {
-            $req->checkPermission("z.organization.rename");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_RENAME);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
             if(is_null($organization)) return $res->error("invalid_organization");
@@ -27,7 +28,7 @@
         }
 
         public function roles(Request $req, Response $res) {
-            $req->checkPermission("z.organization.roles");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_ROLES);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
 
@@ -55,7 +56,7 @@
         }
 
         public function delete(Request $req, Response $res) {
-            $req->checkPermission("z.organization.delete");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_DELETE);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
 
@@ -69,7 +70,7 @@
         }
 
         public function remove(Request $req, Response $res) {
-            $req->checkPermission("z.organization.remove");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_REMOVE);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
 
@@ -105,7 +106,7 @@
         }
 
         public function invite(Request $req, Response $res) {
-            $req->checkPermission("z.organization.invite");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_INVITE);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
             if(is_null($organization)) return $res->error("invalid_organization");
@@ -141,7 +142,7 @@
 
             // Mailing needs its own permission, without it the inviter always gets the link
             $sendEmail = filter_var($req->getPost("send_email"), FILTER_VALIDATE_BOOLEAN)
-                && $req->checkPermission("z.organization.invite.email", true);
+                && $req->checkPermission(BuiltInPermission::ORGANIZATION_INVITE_EMAIL, true);
             if(!$sendEmail) return $res->success(["invite_link" => $link]);
 
             // The mail alone proves the address, so the inviter does not get the link
@@ -169,7 +170,7 @@
         }
 
         public function revoke(Request $req, Response $res) {
-            $req->checkPermission("z.organization.invite");
+            $req->checkPermission(BuiltInPermission::ORGANIZATION_INVITE);
 
             $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
             if(is_null($organization)) return $res->error("invalid_organization");

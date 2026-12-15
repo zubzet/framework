@@ -1,3 +1,7 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 @extends($layout)
 
 @section("content")
@@ -21,7 +25,7 @@
                 value: <?= json_encode($opt["maxCapacity"]); ?>,
             });
 
-            <?php if($opt["user"]->checkPermission("admin.organizations.delete")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_DELETE)) { ?>
                 form.createActionButton(<?= json_encode(__("admin.organizations.delete")) ?>, "btn-danger", function() {
                     if(!confirm(<?= json_encode(__("admin.organizations.delete_confirm")) ?>)) return;
 

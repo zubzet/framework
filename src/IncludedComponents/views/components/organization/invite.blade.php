@@ -1,5 +1,9 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 @auth
-    @if(user()->checkPermission("z.organization.invite") && !is_null(user()->orgId))
+    @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE) && !is_null(user()->orgId))
         <div {{ $attributes->class("z-organization-invite") }}>
             <div id="z-organization-invite-form"></div>
 
@@ -19,7 +23,7 @@
 
         <script>
             $(() => {
-                const canSendEmail = <?= json_encode(user()->checkPermission("z.organization.invite.email")) ?>;
+                const canSendEmail = <?= json_encode(user()->checkPermission(BuiltInPermission::ORGANIZATION_INVITE_EMAIL)) ?>;
                 var root = $(".z-organization-invite");
 
                 var form = Z.Forms.create({

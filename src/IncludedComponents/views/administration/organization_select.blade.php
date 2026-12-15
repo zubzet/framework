@@ -1,3 +1,7 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 @extends($layout)
 
 @section("content")
@@ -24,7 +28,7 @@
         <?php } ?>
     </div>
 
-    <?php if($opt["user"]->checkPermission("admin.organizations.create")) { ?>
+    <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_CREATE)) { ?>
         <a data-test="organization-create" href="<?= $opt["root"] . "z/add_organization"; ?>" class="btn btn-primary mt-2"><?= e(__("admin.organization_select.create")) ?></a>
     <?php } ?>
 @endsection
