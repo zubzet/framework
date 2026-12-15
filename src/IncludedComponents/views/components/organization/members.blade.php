@@ -1,5 +1,6 @@
 @php
     use ZubZet\Framework\Authentication\Organization;
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
 @endphp
 
 @auth
@@ -8,7 +9,7 @@
         $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
     @endphp
 
-    @if(user()->checkPermission("z.organization.roles") && !is_null($organization))
+    @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_ROLES) && !is_null($organization))
         @php
             $members = model("z_organization")->getMembers($organization, showInactive: true);
         @endphp
@@ -32,7 +33,7 @@
                                     <i class="fa fa-fw fa-user-tag"></i> {{ __("organization.members.roles") }}
                                 </button>
                             @endif
-                            @if(user()->checkPermission("z.organization.remove"))
+                            @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_REMOVE))
                                 <button
                                     class="btn btn-sm btn-outline-danger z-organization-member-action"
                                     data-id="{{ $member['id'] }}"
@@ -44,7 +45,7 @@
                                 </button>
                             @endif
                             @unless($member["deleted"])
-                                @if(user()->checkPermission("z.organization.delete"))
+                                @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_DELETE))
                                     <button
                                         class="btn btn-sm btn-outline-danger z-organization-member-action"
                                         data-id="{{ $member['id'] }}"

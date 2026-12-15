@@ -55,6 +55,8 @@ Members manage their own organization with:
 - [z.organization.remove](organization-management.md#releasing-roles-to-organizations)
 - [z.organization.delete](organization-management.md#releasing-roles-to-organizations)
 
+In PHP, every one of these permissions has a constant in [`BuiltInPermission`](../core-features/permission-system.md#built-in-permissions), for example `BuiltInPermission::ADMIN_PANEL` or `BuiltInPermission::ORGANIZATION_ROLES`.
+
 Profile is the exception: it only ever shows the requesting account, so every login reaches it without a permission.
 
 The framework's own migrations create no admin role, user or permission. A project created with the install script ships a seed (`app/Database/seed/accounts/0_permissions.sql`) that adds the roles `Admin` (permission `*.*`) and `User` (permission `dashboard`), but no user account. Create a user, assign it the `Admin` role under Edit Users or in `z_user_role`, and for projects without that seed insert the grants into `z_role_permission` or `z_user_permission` yourself.

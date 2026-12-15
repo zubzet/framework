@@ -1,3 +1,7 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 <!doctype html>
 <html class="no-js" lang="en">
     <head>
@@ -113,13 +117,13 @@
                             <?= e(__("admin.nav.application")) ?>
                         </h2>
                         <div class="list-group mb-1">
-                            <?php if($opt["user"]->checkPermission("admin.database")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_DATABASE)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-database" href="<?= $opt["root"]; ?>z/database">
                                     <i class="fa fa-fw fa-database"></i>
                                     <?= e(__("admin.nav.database")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.maintenance")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_MAINTENANCE)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-maintenance" href="<?= $opt["root"]; ?>z/maintenance">
                                     <i class="fa fa-fw fa-wrench"></i>
                                     <?= e(__("admin.nav.maintenance")) ?>
@@ -132,37 +136,37 @@
                             <?= e(__("admin.nav.users_and_roles")) ?>
                         </h2>
                         <div class="list-group mb-1">
-                            <?php if($opt["user"]->checkPermission("admin.user.edit")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_USER_EDIT)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-edit-user" href="<?= $opt["root"]; ?>z/edit_user">
                                     <i class="fa fa-fw fa-user-edit"></i>
                                     <?= e(__("admin.nav.edit_user")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.user.add")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_USER_ADD)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-add-user" href="<?= $opt["root"]; ?>z/add_user">
                                     <i class="fa fa-fw fa-user-plus"></i>
                                     <?= e(__("admin.nav.add_user")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.roles.list")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ROLES_LIST)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-roles" href="<?= $opt["root"]; ?>z/roles">
                                     <i class="fa fa-fw fa-user-tag"></i>
                                     <?= e(__("admin.nav.roles")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.groups.list")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_GROUPS_LIST)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-groups" href="<?= $opt["root"]; ?>z/groups">
                                     <i class="fa fa-fw fa-user-friends"></i>
                                     <?= e(__("admin.nav.groups")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.organizations.list")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_LIST)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-organizations" href="<?= $opt["root"]; ?>z/organizations">
                                     <i class="fa fa-fw fa-building"></i>
                                     <?= e(__("admin.nav.organizations")) ?>
                                 </a>
                             <?php } ?>
-                            <?php if($opt["user"]->checkPermission("admin.organizations.create")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_CREATE)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-add-organization" href="<?= $opt["root"]; ?>z/add_organization">
                                     <i class="fa fa-fw fa-plus-circle"></i>
                                     <?= e(__("admin.nav.add_organization")) ?>
@@ -175,7 +179,7 @@
                             <?= e(__("admin.nav.other")) ?>
                         </h2>
                         <div class="list-group mb-1">
-                            <?php if($opt["user"]->checkPermission("z.organization.manage")) { ?>
+                            <?php if($opt["user"]->checkPermission(BuiltInPermission::ORGANIZATION_MANAGE)) { ?>
                                 <a class="list-group-item list-group-item-dark list-group-item-action nav-item" data-test="btn-organization" href="<?= $opt["root"]; ?>z/organization">
                                     <i class="fa fa-fw fa-building"></i>
                                     <?= e(__("admin.nav.organization")) ?>

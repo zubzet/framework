@@ -1,5 +1,6 @@
 @php
     use ZubZet\Framework\Authentication\Organization;
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
 @endphp
 
 @auth
@@ -8,7 +9,7 @@
         $organization = is_null(user()->orgId) ? null : Organization::byId(user()->orgId);
     @endphp
 
-    @if(user()->checkPermission("z.organization.rename") && !is_null($organization))
+    @if(user()->checkPermission(BuiltInPermission::ORGANIZATION_RENAME) && !is_null($organization))
         <div id="z-organization-rename-form" {{ $attributes }}></div>
 
         <script>

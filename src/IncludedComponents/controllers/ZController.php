@@ -1,6 +1,7 @@
 <?php
 
     use ZubZet\Framework\Authentication\Organization;
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
     use ZubZet\Framework\Authentication\Permission\User;
     use ZubZet\Framework\Logger\LogEventType;
     use ZubZet\Framework\Logger\Logger;
@@ -18,12 +19,12 @@
 
         // Dashboard: one card per admin section the requesting user can access.
         public function action_index(Request $req, Response $res) {
-            $req->checkPermission("admin.panel");
+            $req->checkPermission(BuiltInPermission::ADMIN_PANEL);
             return $res->render("administration/dashboard.php");
         }
 
         public function action_maintenance(Request $req, Response $res) {
-            $req->checkPermission("admin.maintenance");
+            $req->checkPermission(BuiltInPermission::ADMIN_MAINTENANCE);
 
             if($req->isAction("bypass-maintenance")) {
                 $res->setCookie(MaintenanceHandler::$COOKIE_KEY, "true", [
@@ -45,7 +46,7 @@
 
         // Action for adding a user
         public function action_add_user(Request $req, Response $res) {
-            $req->checkPermission("admin.user.add");
+            $req->checkPermission(BuiltInPermission::ADMIN_USER_ADD);
 
             if(!$req->hasFormData()) {
                 return $res->render("administration/add_user.php", [
@@ -87,7 +88,7 @@
 
         // Action for editing a user
         public function action_edit_user(Request $req, Response $res) {
-            $req->checkPermission("admin.user.list");
+            $req->checkPermission(BuiltInPermission::ADMIN_USER_LIST);
 
             $userId = $req->getParameters(0, 1);
             if(empty($userId) && $userId !== '0') {
@@ -96,7 +97,7 @@
                 ]);
             }
 
-            $req->checkPermission("admin.user.edit");
+            $req->checkPermission(BuiltInPermission::ADMIN_USER_EDIT);
 
             // Turns two factor off, the way back in for an owner who lost their authenticator
             if($req->isAction("disable_two_factor")) {
@@ -192,7 +193,7 @@
         public function action_login_as(Request $req, Response $res) {
             // A GET that switches the user, so a link on another site must not reach it
             $req->csrfBlockAdditionalMethod("GET", "HEAD");
-            $req->checkPermission("admin.su");
+            $req->checkPermission(BuiltInPermission::ADMIN_SU);
 
             // The impersonated session is checked against its own user, so the switch is the admin's last check
             $req->requireFreshTwoFactor();
@@ -211,7 +212,7 @@
 
 
         public function action_groups(Request $req, Response $res) {
-            $req->checkPermission("admin.groups.list");
+            $req->checkPermission(BuiltInPermission::ADMIN_GROUPS_LIST);
 
             return $res->render("administration/groups.php", [
                 "groups" => model("z_general")->getGroups(),
@@ -249,12 +250,12 @@
 
         // Action for the role configuration page
         public function action_roles(Request $req, Response $res) {
-            $req->checkPermission("admin.roles.list");
+            $req->checkPermission(BuiltInPermission::ADMIN_ROLES_LIST);
 
             $roleId = $req->getParameters(0, 1);
 
             if($req->isAction("create")) {
-                $req->checkPermission("admin.roles.create");
+                $req->checkPermission(BuiltInPermission::ADMIN_ROLES_CREATE);
                 $rid = $req->getModel("z_user")->createRole();
                 return $res->generateRest(["roleId" => $rid]);
             }
@@ -265,13 +266,13 @@
                 ]);
             }
 
-            $req->checkPermission("admin.roles.edit");
+            $req->checkPermission(BuiltInPermission::ADMIN_ROLES_EDIT);
             $role = $req->getModel("z_general")->getTableWhere("z_role", "*", "id = ? AND is_group = 0 AND active = 1", "i", [$roleId])[0] ?? null;
 
             if(!$role) return $res->error("Role not found");
 
             if($req->isAction("delete")) {
-                $req->checkPermission("admin.roles.delete");
+                $req->checkPermission(BuiltInPermission::ADMIN_ROLES_DELETE);
                 $req->getModel("z_user")->deactivateRole($roleId);
                 return $res->success();
             }
@@ -316,7 +317,7 @@
 
         // Action for creating an organization, optionally backed by a group
         public function action_add_organization(Request $req, Response $res) {
-            $req->checkPermission("admin.organizations.create");
+            $req->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_CREATE);
 
             if(!$req->hasFormData()) {
                 return $res->render("administration/add_organization.php");
@@ -351,7 +352,7 @@
 
         // Action for the organization configuration page
         public function action_organizations(Request $req, Response $res) {
-            $req->checkPermission("admin.organizations.list");
+            $req->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_LIST);
 
             $organizationId = $req->getParameters(0, 1);
 
@@ -361,13 +362,13 @@
                 ]);
             }
 
-            $req->checkPermission("admin.organizations.edit");
+            $req->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_EDIT);
             $organization = Organization::byId($organizationId);
 
             if(is_null($organization)) return $res->error("Organization not found");
 
             if($req->isAction("delete")) {
-                $req->checkPermission("admin.organizations.delete");
+                $req->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_DELETE);
                 $organization->remove();
                 return $res->success();
             }
@@ -413,7 +414,7 @@
         }
 
         public function action_database(Request $req, Response $res) {
-            $req->checkPermission("admin.database");
+            $req->checkPermission(BuiltInPermission::ADMIN_DATABASE);
 
             $table = $req->getParameters(0, 1);
             if(empty($table)) {

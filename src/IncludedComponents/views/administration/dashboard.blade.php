@@ -1,3 +1,7 @@
+@php
+    use ZubZet\Framework\Authentication\Permission\BuiltInPermission;
+@endphp
+
 @extends($layout)
 
 @section("content")
@@ -9,7 +13,7 @@
             <?= e(__("admin.nav.application")) ?>
         </h2>
         <div class="row">
-            <?php if($opt["user"]->checkPermission("admin.database")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_DATABASE)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/database" ?>" data-test="dash-database" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -18,7 +22,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.maintenance")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_MAINTENANCE)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/maintenance" ?>" data-test="dash-maintenance" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -34,7 +38,7 @@
             <?= e(__("admin.nav.users_and_roles")) ?>
         </h2>
         <div class="row">
-            <?php if($opt["user"]->checkPermission("admin.user.edit")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_USER_EDIT)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/edit_user" ?>" data-test="dash-edit-user" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -43,7 +47,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.user.add")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_USER_ADD)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/add_user" ?>" data-test="dash-add-user" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -52,7 +56,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.roles.list")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ROLES_LIST)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/roles" ?>" data-test="dash-roles" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -61,7 +65,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.groups.list")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_GROUPS_LIST)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/groups" ?>" data-test="dash-groups" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -70,7 +74,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.organizations.list")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_LIST)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/organizations" ?>" data-test="dash-organizations" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -79,7 +83,7 @@
                     </a>
                 </div>
             <?php } ?>
-            <?php if($opt["user"]->checkPermission("admin.organizations.create")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ADMIN_ORGANIZATIONS_CREATE)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/add_organization" ?>" data-test="dash-add-organization" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
@@ -95,7 +99,7 @@
             <?= e(__("admin.nav.other")) ?>
         </h2>
         <div class="row">
-            <?php if($opt["user"]->checkPermission("z.organization.manage")) { ?>
+            <?php if($opt["user"]->checkPermission(BuiltInPermission::ORGANIZATION_MANAGE)) { ?>
                 <div class="col-12 col-sm-6 col-md-3 mb-3">
                     <a href="<?= "$opt[root]z/organization" ?>" data-test="dash-organization" class="card shadow-sm h-100 text-decoration-none text-muted">
                         <div class="card-body d-flex align-items-center justify-content-center py-5">
